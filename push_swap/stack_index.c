@@ -1,34 +1,39 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_errors.c                                     :+:      :+:    :+:   */
+/*   stack_index.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sbarbaq <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/30 15:34:47 by sbarbaq           #+#    #+#             */
-/*   Updated: 2025/12/30 15:34:50 by sbarbaq          ###   ########.fr       */
+/*   Created: 2025/12/30 15:37:40 by sbarbaq           #+#    #+#             */
+/*   Updated: 2025/12/30 15:37:43 by sbarbaq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/push_swap.h"
+#include "push_swap.h"
 
-void	error_exit(t_stack **a, char **args, int is_split)
+void	index_stack(t_stack **a)
 {
-	if (a && *a)
-		free_stack(a);
-	if (is_split && args)
-		free_matrix(args);
-	ft_putstr_fd("Error\n", 2);
-	exit(1);
-}
+	t_stack	*curr;
+	t_stack	*min_node;
+	int		i;
+	int		size;
 
-int	has_duplicates(t_stack *a, int n)
-{
-	while (a)
+	size = stack_size(*a);
+	i = 0;
+	while (i < size)
 	{
-		if (a->value == n)
-			return (1);
-		a = a->next;
+		curr = *a;
+		min_node = NULL;
+		while (curr)
+		{
+			if (curr->index == -1
+				&& (!min_node
+					|| curr->value < min_node->value))
+				min_node = curr;
+			curr = curr->next;
+		}
+		if (min_node)
+			min_node->index = i++;
 	}
-	return (0);
 }

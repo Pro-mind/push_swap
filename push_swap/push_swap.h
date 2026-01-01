@@ -13,7 +13,7 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "../libft/libft.h"
+# include "libft/libft.h"
 # include <stdlib.h>
 # include <unistd.h>
 # include <limits.h>
@@ -25,6 +25,7 @@ typedef struct s_stack
 	struct s_stack	*next;
 }	t_stack;
 
+// Parsing & Stack
 char	**parse_args(int ac, char **av);
 void	init_stack(t_stack **a, char **args, int is_split);
 void	error_exit(t_stack **a, char **args, int is_split);
@@ -37,6 +38,7 @@ t_stack	*get_last_stack(t_stack *stack);
 void	free_stack(t_stack **stack);
 void	index_stack(t_stack **a);
 
+// Operations
 void	sa(t_stack **a, int print);
 void	sb(t_stack **b, int print);
 void	ss(t_stack **a, t_stack **b, int print);
@@ -49,6 +51,7 @@ void	rra(t_stack **a, int print);
 void	rrb(t_stack **b, int print);
 void	rrr(t_stack **a, t_stack **b, int print);
 
+// Sorting
 int		is_sorted(t_stack *stack);
 void	sort_stack(t_stack **a, t_stack **b);
 void	sort_small(t_stack **a, t_stack **b);

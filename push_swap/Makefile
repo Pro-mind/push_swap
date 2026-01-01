@@ -1,48 +1,50 @@
 NAME        = push_swap
 BONUS_NAME  = checker
+
 CC          = cc
-CFLAGS      = -Wall -Wextra -Werror -Iincludes
+CFLAGS      = -Wall -Wextra -Werror -g
+INCLUDES    = -I.
+
 LIBFT_DIR   = libft
 LIBFT       = $(LIBFT_DIR)/libft.a
 
-SRCS_DIR    = srcs
-SRC_FILES   = main.c parsing/parse_args.c parsing/check_errors.c parsing/utils_parse.c \
-              stack/stack_init.c stack/stack_utils.c stack/stack_index.c \
-              operations/swap.c operations/push.c operations/rotate.c operations/reverse_rotate.c \
-              sort/sort_small.c sort/sort_large.c sort/sort_utils.c
+SRC_FILES   = main.c parse_args.c check_errors.c utils_parse.c \
+              stack_init.c stack_utils.c stack_index.c \
+              swap.c push.c rotate.c reverse_rotate.c \
+              sort_small.c sort_large.c sort_utils.c
 
-BONUS_DIR   = bonus
 BONUS_FILES = checker.c checker_exec.c checker_utils.c \
               checker_ops_1.c checker_ops_2.c checker_ops_3.c
 
-OBJS        = $(addprefix $(SRCS_DIR)/, $(SRC_FILES:.c=.o))
-BONUS_OBJS  = $(addprefix $(BONUS_DIR)/, $(BONUS_FILES:.c=.o))
-COMMON_OBJS = $(filter-out srcs/main.o, $(OBJS))
+OBJS        = $(SRC_FILES:.c=.o)
+BONUS_OBJS  = $(BONUS_FILES:.c=.o)
+
+COMMON_OBJS = $(filter-out main.o, $(OBJS))
 
 all: $(LIBFT) $(NAME)
 
 $(NAME): $(OBJS)
-	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
-
-$(LIBFT):
-	@make -C $(LIBFT_DIR)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
 bonus: $(LIBFT) $(BONUS_NAME)
 
 $(BONUS_NAME): $(BONUS_OBJS) $(COMMON_OBJS)
-	@$(CC) $(CFLAGS) $(BONUS_OBJS) $(COMMON_OBJS) $(LIBFT) -o $(BONUS_NAME)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) $(COMMON_OBJS) $(LIBFT) -o $(BONUS_NAME)
+
+$(LIBFT):
+	make -C $(LIBFT_DIR)
 
 %.o: %.c
-	@$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
-	@rm -f $(OBJS) $(BONUS_OBJS)
-	@make -C $(LIBFT_DIR) clean
+	rm -f $(OBJS) $(BONUS_OBJS)
+	make -C $(LIBFT_DIR) clean
 
 fclean: clean
-	@rm -f $(NAME) $(BONUS_NAME)
-	@make -C $(LIBFT_DIR) fclean
+	rm -f $(NAME) $(BONUS_NAME)
+	make -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
-.PHONY: all clean fclean re bonus
+.PHONY: all bonus clean fclean re

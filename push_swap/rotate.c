@@ -1,49 +1,53 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   swap.c                                             :+:      :+:    :+:   */
+/*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sbarbaq <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/30 15:34:01 by sbarbaq           #+#    #+#             */
-/*   Updated: 2025/12/30 15:34:03 by sbarbaq          ###   ########.fr       */
+/*   Created: 2025/12/30 15:33:34 by sbarbaq           #+#    #+#             */
+/*   Updated: 2025/12/30 15:33:39 by sbarbaq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/push_swap.h"
+#include "push_swap.h"
 
-void	sa(t_stack **a, int print)
+void	ra(t_stack **a, int print)
 {
-	t_stack	*tmp;
+	t_stack	*first;
+	t_stack	*last;
 
 	if (!*a || !(*a)->next)
 		return ;
-	tmp = *a;
-	*a = (*a)->next;
-	tmp->next = (*a)->next;
-	(*a)->next = tmp;
+	first = *a;
+	last = get_last_stack(*a);
+	*a = first->next;
+	first->next = NULL;
+	last->next = first;
 	if (print)
-		ft_putstr_fd("sa\n", 1);
+		ft_putstr_fd("ra\n", 1);
 }
 
-void	sb(t_stack **b, int print)
+void	rb(t_stack **b, int print)
 {
-	t_stack	*tmp;
+	t_stack	*first;
+	t_stack	*last;
 
 	if (!*b || !(*b)->next)
 		return ;
-	tmp = *b;
-	*b = (*b)->next;
-	tmp->next = (*b)->next;
-	(*b)->next = tmp;
+	first = *b;
+	last = get_last_stack(*b);
+	*b = first->next;
+	first->next = NULL;
+	last->next = first;
 	if (print)
-		ft_putstr_fd("sb\n", 1);
+		ft_putstr_fd("rb\n", 1);
 }
 
-void	ss(t_stack **a, t_stack **b, int print)
+void	rr(t_stack **a, t_stack **b, int print)
 {
-	sa(a, 0);
-	sb(b, 0);
+	ra(a, 0);
+	rb(b, 0);
 	if (print)
-		ft_putstr_fd("ss\n", 1);
+		ft_putstr_fd("rr\n", 1);
 }

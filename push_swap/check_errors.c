@@ -1,38 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   checker_ops_2.c                                    :+:      :+:    :+:   */
+/*   check_errors.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sbarbaq <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/30 16:11:23 by sbarbaq           #+#    #+#             */
-/*   Updated: 2025/12/30 16:11:39 by sbarbaq          ###   ########.fr       */
+/*   Created: 2025/12/30 15:34:47 by sbarbaq           #+#    #+#             */
+/*   Updated: 2025/12/30 15:34:50 by sbarbaq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/checker.h"
+#include "push_swap.h"
 
-void	checker_ra(t_stack **a)
+void	error_exit(t_stack **a, char **args, int is_split)
 {
-	ra(a, 0);
+	if (a && *a)
+		free_stack(a);
+	if (is_split && args)
+		free_matrix(args);
+	ft_putstr_fd("Error\n", 2);
+	exit(1);
 }
 
-void	checker_rb(t_stack **b)
+int	has_duplicates(t_stack *a, int n)
 {
-	rb(b, 0);
-}
-
-void	checker_rr(t_stack **a, t_stack **b)
-{
-	rr(a, b, 0);
-}
-
-void	checker_rra(t_stack **a)
-{
-	rra(a, 0);
-}
-
-void	checker_rrb(t_stack **b)
-{
-	rrb(b, 0);
+	while (a)
+	{
+		if (a->value == n)
+			return (1);
+		a = a->next;
+	}
+	return (0);
 }

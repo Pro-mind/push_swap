@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/checker.h"
+#include "checker.h"
 
 void	execute_operation(t_stack **a, t_stack **b, char *op)
 {

@@ -1,24 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse_args.c                                       :+:      :+:    :+:   */
+/*   checker_ops_3.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sbarbaq <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/30 15:35:03 by sbarbaq           #+#    #+#             */
-/*   Updated: 2025/12/30 15:35:05 by sbarbaq          ###   ########.fr       */
+/*   Created: 2025/12/30 16:11:49 by sbarbaq           #+#    #+#             */
+/*   Updated: 2025/12/30 16:11:52 by sbarbaq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/push_swap.h"
+#include "checker.h"
 
-char	**parse_args(int ac, char **av)
+void	checker_rrr(t_stack **a, t_stack **b)
 {
-	char	**args;
-
-	if (ac == 2)
-		args = ft_split(av[1], ' ');
-	else
-		args = av + 1;
-	return (args);
+	rrr(a, b, 0);
 }
